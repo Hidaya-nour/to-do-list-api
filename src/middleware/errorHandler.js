@@ -1,5 +1,4 @@
 import AppError from '../errors/AppError.js';
-// Express recognizes an error handler by its (err, req, res, next) signature.
 export const errorHandler = (err, req, res, next) => {
     if (res.headersSent) return next(err);
 
@@ -17,7 +16,7 @@ export const errorHandler = (err, req, res, next) => {
         return res.status(err.status).json({ error });
     }
 
-    // Anything else is a bug: log it, but do not leak details to the client
+    // Anything else 
     console.error(err);
     res.status(500).json({
         error: { message: 'Internal server error', status: 500 },

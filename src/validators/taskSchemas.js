@@ -53,6 +53,13 @@ const fields = {
         .datetime({ message: 'Must be an ISO date-time, for example 2026-11-02T07:00:00.000Z' })
         .nullable(),
     repeat: z.enum(repeats, oneOf(repeats)),
+    subtasks: z.array(
+        z.object({
+            id: z.string().uuid().optional(),
+            title: z.string().trim().min(1).max(100),
+            completed: z.boolean().default(false),
+        })
+    ).optional(),
 };
 
 export const createTaskSchema = z.object({

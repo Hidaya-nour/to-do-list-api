@@ -1,6 +1,6 @@
 import { Router } from 'express';
 
-import * as ctrl from '../controller/taskController.js'; // adjust the path/name to your controller
+import * as ctrl from '../controller/taskController.js';
 import { validate } from '../middleware/validate.js';
 import { asyncHandler } from '../middleware/asyncHandler.js';
 import {
